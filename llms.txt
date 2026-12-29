@@ -1,0 +1,37 @@
+# ab-testing-outbox
+
+Events of `rasuvaeff/ab-testing` through `rasuvaeff/outbox`: saved in the same
+transaction as the business data, delivered by the outbox worker. PHP 8.3+.
+
+Install:
+
+```
+composer require rasuvaeff/ab-testing-outbox
+```
+
+## Rules
+
+- One class: `OutboxTracker implements EventTracker`. Pass it to `AbTesting` as `tracker`.
+- Call `convert()` and `refund()` inside the transaction that changes the order.
+- Message id = event id. A repeat with the same `key` and `occurredAt` is the same message; it never breaks the transaction.
+- Take `occurredAt` from the order, not from the clock.
+- Exposures are written outside a transaction: do not use a storage with `requireTransaction: true` for them.
+- `FailSafeExposureTracker` around it keeps a page alive, but not inside a PostgreSQL transaction.
+- Payload = row of contract v1 as JSON, nothing is hidden: internal ids only.
+
+## API
+
+```php
+use Rasuvaeff\AbTesting\AbTesting;
+use Rasuvaeff\AbTesting\Outbox\OutboxTracker;
+use Rasuvaeff\Outbox\Outbox;
+
+$tracker = new OutboxTracker(new Outbox($storage, $clock)); // any StorageInterface
+$abTesting = new AbTesting(experiments: $experiments, tracker: $tracker);
+```
+
+| Event | Message type | Aggregate id |
+|---|---|---|
+| exposure | `ab.exposure.v1` | experiment |
+| conversion | `ab.conversion.v1` | experiment |
+| refund | `ab.refund.v1` | null |
