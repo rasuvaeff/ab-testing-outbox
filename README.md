@@ -81,7 +81,9 @@ same id every time, so:
 | While the worker is delivering the first one | The first is delivered, the second is not: its row is marked as published with the first |
 | After it was delivered | It is delivered once more under the same event id, and the report counts it once |
 
-None of them breaks the transaction, on PostgreSQL either. The middle case loses nothing
+None of them breaks the transaction, on PostgreSQL either; only MariaDB 11.6.2 and newer
+refuses one of two repeats at the same moment (error 1020, repeat the transaction). The
+middle case loses nothing
 when the repeat says the same, so do not correct an amount by repeating the key. Take `occurredAt` from the
 order, not from the clock: otherwise the repeat carries another time.
 
