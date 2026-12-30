@@ -15,7 +15,8 @@ composer require rasuvaeff/ab-testing-outbox
 - Call `convert()` and `refund()` inside the transaction that changes the order.
 - Message id = event id. A repeat with the same `key` and `occurredAt` is the same message; it never breaks the transaction.
 - Take `occurredAt` from the order, not from the clock.
-- Exposures are written outside a transaction: do not use a storage with `requireTransaction: true` for them.
+- An exposure usually has no transaction around it; with a storage created with `requireTransaction: true` wrap `expose()` in one.
+- A repeat that arrives while the worker delivers the first message is not sent: never correct an amount by repeating the key.
 - `FailSafeExposureTracker` around it keeps a page alive, but not inside a PostgreSQL transaction.
 - Payload = row of contract v1 as JSON, nothing is hidden: internal ids only.
 

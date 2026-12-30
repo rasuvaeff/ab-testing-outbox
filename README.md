@@ -78,16 +78,18 @@ same id every time, so:
 | When it is reported again | What happens |
 |---|---|
 | Before the worker took the first one | One message; the second replaces the first |
+| While the worker is delivering the first one | The first is delivered, the second is not: its row is marked as published with the first |
 | After it was delivered | It is delivered once more under the same event id, and the report counts it once |
 
-Neither breaks the transaction, on PostgreSQL either. Take `occurredAt` from the
+None of them breaks the transaction, on PostgreSQL either. The middle case loses nothing
+when the repeat says the same, so do not correct an amount by repeating the key. Take `occurredAt` from the
 order, not from the clock: otherwise the repeat carries another time.
 
 ### Exposures
 
 An exposure is one insert on a page view, usually with no transaction around it.
-A storage created with `requireTransaction: true` refuses that: give exposures a
-storage without this check.
+A storage created with `requireTransaction: true` refuses that: wrap the call,
+as in `$db->transaction(static fn () => $abTesting->expose($assignment))`.
 
 When a page must survive a failure of the storage, wrap the tracker in
 `FailSafeExposureTracker` of the core. Not inside a PostgreSQL transaction: a failed

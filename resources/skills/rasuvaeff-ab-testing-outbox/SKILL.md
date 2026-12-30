@@ -22,7 +22,9 @@ One class, `Rasuvaeff\AbTesting\Outbox\OutboxTracker`: pass it to `AbTesting` as
 3. **All three types are routed.** A worker that delivers `ab.conversion.v1` and not
    `ab.refund.v1` overstates revenue.
 4. **Exposures have no transaction.** A storage with `requireTransaction: true` throws
-   on them.
+   on them: wrap `expose()` in a transaction.
+5. **A corrected amount is not a repeat.** A repeat that arrives while the first message
+   is being delivered is never sent.
 
 ## A conversion is missing in the report
 
