@@ -24,7 +24,7 @@
     },
     "require": {
         "php": "8.3 - 8.6",
-        "rasuvaeff/ab-testing": "^0.1",
+        "rasuvaeff/ab-testing": "^0.2",
         "rasuvaeff/outbox": "^1.0"
     },
     "require-dev": {
