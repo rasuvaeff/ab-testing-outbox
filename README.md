@@ -21,7 +21,7 @@ purchase without an order, or an order without its purchase.
 ## Requirements
 
 - PHP 8.3 – 8.6, 64-bit
-- `rasuvaeff/ab-testing` ^0.1
+- `rasuvaeff/ab-testing` ^0.2
 - `rasuvaeff/outbox` ^1.0 and a storage for it, such as `rasuvaeff/outbox-pdo` or
   `rasuvaeff/yii3-outbox-db`
 

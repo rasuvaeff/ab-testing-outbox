@@ -21,7 +21,7 @@
 ## Требования
 
 - PHP 8.3 – 8.6, 64-битный
-- `rasuvaeff/ab-testing` ^0.1
+- `rasuvaeff/ab-testing` ^0.2
 - `rasuvaeff/outbox` ^1.0 и хранилище для него, например `rasuvaeff/outbox-pdo` или
   `rasuvaeff/yii3-outbox-db`
 
